@@ -56,7 +56,7 @@ Garbage Collect.  Not essential but if your app is creating a lot of event handl
 ```JavaScript
 // Global Event Emitter Example
 var events = require('elvjs').events;
-var h = events.on('my-event', console.log);
+var handler = events.on('my-event', console.log);
 events.fire('my-event', 'anything I like');
 events.fire('my-event', { a: 1, b: 2 }, { c: 3 }, 4, 'multiple arguments');
 events.off(handler);
@@ -66,7 +66,7 @@ events.off(handler);
 // Custom Event Emitter Example
 var EventEmitter = require('elvjs').EventEmitter;
 var custom = new EventEmitter()
-var h = custom.on('my-event', console.log);
+var handler = custom.on('my-event', console.log);
 custom.fire('my-event', 'anything I like');
 custom.fire('my-event', { a: 1, b: 2 }, { c: 3 }, 4, 'multiple arguments');
 custom.off(handler);
